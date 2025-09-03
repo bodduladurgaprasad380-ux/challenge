@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Humanoid Robotics Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0f172a;
+      color: #fff;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: #1e293b;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #38bdf8;
+    }
+
+    .nav a {
+      display: block;
+      color: #cbd5e1;
+      text-decoration: none;
+      margin-bottom: 20px;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      color: #38bdf8;
+    }
+
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header h1 {
+      font-size: 26px;
+      color: #e2e8f0;
+    }
+
+    .dashboard {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #1e293b;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #f8fafc;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .footer {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    button {
+      padding: 10px 15px;
+      background-color: #38bdf8;
+      border: none;
+      color: #000;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0ea5e9;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>🤖 RoboCorp</h2>
+    <div class="nav">
+      <a href="#">Dashboard</a>
+      <a href="#">Robots</a>
+      <a href="#">Diagnostics</a>
+      <a href="#">Logs</a>
+      <a href="#">Settings</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="header">
+      <h1>Robot Operations Dashboard</h1>
+      <button onclick="refreshData()">🔄 Refresh</button>
+    </div>
+
+    <div class="dashboard">
+      <div class="card">
+        <h3>Active Robots</h3>
+        <p id="robotCount">Loading...</p>
+      </div>
+
+      <div class="card">
+        <h3>System Health</h3>
+        <p id="systemHealth">Checking...</p>
+      </div>
+
+      <div class="card">
+        <h3>Last Activity</h3>
+        <p id="lastActivity">Fetching...</p>
+      </div>
+
+      <div class="card">
+        <h3>Error Logs</h3>
+        <p id="errorLogs">No recent errors.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2025 RoboCorp Technologies. All rights reserved.
+    </div>
+  </div>
+
+  <script>
+    function refreshData() {
+      // Dummy values to simulate real-time updates
+      const robotCount = Math.floor(Math.random() * 10 + 1);
+      const healthStates = ["Optimal", "Nominal", "Warning", "Critical"];
+      const lastActivities = [
+        "Diagnostics check at 14:05",
+        "Battery recharge completed",
+        "Joint calibration finished",
+        "Idle - Awaiting task",
+        "Patrolling sector A3"
+      ];
+
+      document.getElementById("robotCount").innerText = robotCount + " active";
+      document.getElementById("systemHealth").innerText =
+        healthStates[Math.floor(Math.random() * healthStates.length)];
+      document.getElementById("lastActivity").innerText =
+        lastActivities[Math.floor(Math.random() * lastActivities.length)];
+      document.getElementById("errorLogs").innerText =
+        Math.random() > 0.7 ? "Motor error in Unit R-07" : "No recent errors.";
+    }
+
+    // Initial load
+    refreshData();
+  </script>
+</body>
+</html>
